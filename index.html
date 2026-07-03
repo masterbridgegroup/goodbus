@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>굿버스투어 — 전세버스 스마트 비교견적 (새 버전 시제품)</title>
+<meta name="description" content="전국 전세버스 무료 비교견적. 3분 만에 신청하고 최저가로 선택하세요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<style>
+  :root{
+    --blue:#1a56db; --blue-dark:#153e9e; --blue-light:#e8effc;
+    --ink:#111827; --gray:#6b7280; --line:#e5e7eb; --bg:#f7f8fa;
+    --green:#059669; --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Pretendard',-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{text-decoration:none;color:inherit}
+  .wrap{max-width:520px;margin:0 auto;padding:0 18px}
+
+  /* demo banner */
+  .demo{background:#fef3c7;color:#92400e;text-align:center;font-size:.75rem;padding:8px;font-weight:600}
+
+  header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+  .head{display:flex;align-items:center;justify-content:space-between;height:58px}
+  .logo{font-weight:700;font-size:1.15rem;color:var(--blue)}
+  .logo span{color:var(--ink)}
+  .head a.partner{font-size:.8rem;color:var(--gray);font-weight:500}
+
+  /* hero */
+  .hero{background:linear-gradient(160deg,#1a56db,#3b82f6);color:#fff;padding:34px 0 88px}
+  .hero h1{font-size:1.55rem;font-weight:700;line-height:1.35}
+  .hero p{margin-top:8px;font-size:.9rem;opacity:.9}
+  .badges{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .badge{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:4px 12px;font-size:.72rem;font-weight:500}
+
+  /* card */
+  .card{background:#fff;border-radius:var(--radius);box-shadow:0 8px 30px rgba(17,24,39,.08);padding:22px;margin-top:-62px;position:relative}
+
+  /* steps indicator */
+  .steps{display:flex;gap:6px;margin-bottom:18px}
+  .steps i{flex:1;height:4px;border-radius:99px;background:var(--line)}
+  .steps i.on{background:var(--blue)}
+
+  .q-title{font-size:1.05rem;font-weight:700;margin-bottom:14px}
+  .q-sub{font-size:.8rem;color:var(--gray);margin-top:-10px;margin-bottom:14px}
+
+  label{display:block;font-size:.78rem;font-weight:600;color:var(--gray);margin:12px 0 6px}
+  input[type=text],input[type=date],input[type=number],select,textarea{
+    width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:10px;font-size:.95rem;font-family:inherit;background:#fff;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue)}
+
+  .seg{display:flex;background:var(--bg);border-radius:10px;padding:4px;gap:4px}
+  .seg button{flex:1;padding:11px;border:0;border-radius:8px;background:transparent;font-size:.9rem;font-weight:600;color:var(--gray);cursor:pointer;font-family:inherit}
+  .seg button.on{background:#fff;color:var(--blue);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{padding:10px 14px;border:1.5px solid var(--line);border-radius:99px;background:#fff;font-size:.85rem;font-weight:500;cursor:pointer;font-family:inherit;color:var(--ink)}
+  .chip.on{border-color:var(--blue);background:var(--blue-light);color:var(--blue);font-weight:600}
+
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+  .btn{width:100%;padding:15px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-size:1rem;font-weight:700;cursor:pointer;font-family:inherit;margin-top:18px;transition:background .2s}
+  .btn:hover{background:var(--blue-dark)}
+  .btn.ghost{background:#fff;color:var(--gray);border:1.5px solid var(--line);margin-top:10px}
+  .btn:disabled{background:#c7d4f5;cursor:not-allowed}
+
+  /* estimate result */
+  .est{background:var(--blue-light);border-radius:12px;padding:18px;margin-top:16px}
+  .est .big{font-size:1.5rem;font-weight:700;color:var(--blue)}
+  .est table{width:100%;font-size:.83rem;margin-top:10px;border-collapse:collapse}
+  .est td{padding:5px 0;color:var(--gray)}
+  .est td:last-child{text-align:right;color:var(--ink);font-weight:600}
+  .est .note{font-size:.72rem;color:var(--gray);margin-top:10px}
+
+  /* done */
+  .done{text-align:center;padding:26px 0 10px}
+  .done .circle{width:64px;height:64px;border-radius:50%;background:var(--green);color:#fff;font-size:2rem;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+  .done h3{font-size:1.2rem;margin-bottom:8px}
+  .done p{font-size:.87rem;color:var(--gray)}
+  .flow{display:flex;justify-content:space-between;margin:22px 0 8px;position:relative}
+  .flow::before{content:'';position:absolute;top:14px;left:10%;right:10%;height:2px;background:var(--line)}
+  .fstep{position:relative;z-index:1;text-align:center;flex:1}
+  .fstep .dot{width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid var(--line);color:var(--gray);font-size:.72rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 6px}
+  .fstep.on .dot{background:var(--blue);border-color:var(--blue);color:#fff}
+  .fstep span{font-size:.68rem;color:var(--gray)}
+
+  /* trust section */
+  section.trust{padding:44px 0 20px}
+  .trust h2{font-size:1.15rem;font-weight:700;margin-bottom:16px;text-align:center}
+  .tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .tcard{background:#fff;border-radius:12px;padding:16px 12px;text-align:center;border:1px solid var(--line)}
+  .tcard .ico{font-size:1.5rem;margin-bottom:6px}
+  .tcard b{display:block;font-size:.82rem;margin-bottom:3px}
+  .tcard p{font-size:.7rem;color:var(--gray);line-height:1.45}
+
+  footer{padding:28px 0 40px;font-size:.7rem;color:var(--gray);border-top:1px solid var(--line);margin-top:36px;background:#fff}
+  footer .links{margin-bottom:10px;font-weight:500}
+  footer .links a{margin-right:12px;color:var(--ink)}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+
+<div class="demo">🔧 새 버전 시제품(데모) — 실제 신청·인증은 연결 전입니다. 화면과 흐름을 확인해보세요.</div>
+
+<header><div class="wrap head">
+  <a class="logo" href="#">GOOD<span>BUS</span></a>
+  <a class="partner" href="#">기사님 전용 →</a>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <h1>전세버스,<br>3분 만에 최저가 비교견적</h1>
+  <p>회원가입 없이 무료 신청 · 전국 검증된 버스회사가 직접 입찰</p>
+  <div class="badges"><span class="badge">✓ 가입 불필요</span><span class="badge">✓ 100% 무료</span><span class="badge">✓ 평균 30분 내 견적</span></div>
+</div></div>
+
+<div class="wrap">
+<div class="card" id="app">
+
+  <!-- STEP 1 : 노선 -->
+  <div class="step" id="s1">
+    <div class="steps"><i class="on"></i><i></i><i></i><i></i></div>
+    <p class="q-title">어디로 가시나요?</p>
+    <div class="seg" id="tripType">
+      <button class="on" data-v="왕복">왕복</button>
+      <button data-v="편도">편도</button>
+    </div>
+    <label>출발지</label>
+    <select id="from">
+      <option value="">선택하세요</option>
+      <option>부산</option><option>서울</option><option>대구</option><option>울산</option>
+      <option>창원</option><option>광주</option><option>대전</option><option>경주</option>
+    </select>
+    <label>도착지</label>
+    <select id="to">
+      <option value="">선택하세요</option>
+      <option>서울</option><option>부산</option><option>대구</option><option>울산</option>
+      <option>창원</option><option>광주</option><option>대전</option><option>경주</option>
+    </select>
+    <div class="row2">
+      <div><label>가는 날</label><input type="date" id="dateGo"></div>
+      <div id="dateBackWrap"><label>오는 날</label><input type="date" id="dateBack"></div>
+    </div>
+    <label>인원수</label>
+    <input type="number" id="pax" placeholder="예: 40" min="1" max="200">
+    <button class="btn" onclick="go(2)">다음</button>
+  </div>
+
+  <!-- STEP 2 : 버스/목적 -->
+  <div class="step hidden" id="s2">
+    <div class="steps"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+    <p class="q-title">어떤 버스가 필요하세요?</p>
+    <label>버스 종류 (중복 선택 가능)</label>
+    <div class="chips" id="busType">
+      <button class="chip">대형 45인승</button>
+      <button class="chip">대형우등 28인승</button>
+      <button class="chip">중형 25인승</button>
+      <button class="chip">소형밴 14인승</button>
+      <button class="chip">기사님 추천</button>
+    </div>
+    <label>이용 목적</label>
+    <div class="chips" id="purpose">
+      <button class="chip">결혼식</button><button class="chip">워크샵</button>
+      <button class="chip">산악회</button><button class="chip">학교/MT</button>
+      <button class="chip">콘서트</button><button class="chip">골프</button><button class="chip">기타</button>
+    </div>
+    <label>기사님 동행</label>
+    <div class="seg" id="stay">
+      <button class="on" data-v="왕복 수송만">왕복 수송만</button>
+      <button data-v="일정 동행(상주)">일정 동행(상주)</button>
+    </div>
+    <button class="btn" onclick="estimate()">예상 요금 확인하기</button>
+    <button class="btn ghost" onclick="go(1)">← 이전</button>
+  </div>
+
+  <!-- STEP 3 : 예상요금 -->
+  <div class="step hidden" id="s3">
+    <div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+    <p class="q-title">스마트 예상 요금</p>
+    <p class="q-sub">실제 견적은 버스회사들이 입찰로 제시합니다. 아래는 참고용 예상 범위예요.</p>
+    <div class="est">
+      <div class="big" id="estPrice">—</div>
+      <table>
+        <tr><td>노선</td><td id="estRoute">—</td></tr>
+        <tr><td>예상 거리</td><td id="estKm">—</td></tr>
+        <tr><td>예상 소요시간</td><td id="estTime">—</td></tr>
+        <tr><td>버스</td><td id="estBus">—</td></tr>
+      </table>
+      <p class="note">* 통행료·주차비 별도, 성수기·주말에 따라 달라질 수 있어요.</p>
+    </div>
+    <button class="btn" onclick="go(4)">이 조건으로 무료 견적 신청</button>
+    <button class="btn ghost" onclick="go(2)">← 조건 바꾸기</button>
+  </div>
+
+  <!-- STEP 4 : 연락처 -->
+  <div class="step hidden" id="s4">
+    <div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+    <p class="q-title">견적을 받을 연락처</p>
+    <p class="q-sub">버스회사들의 입찰 견적이 도착하면 알림톡으로 알려드려요.</p>
+    <label>성함</label>
+    <input type="text" id="name" placeholder="홍길동">
+    <label>휴대폰 번호</label>
+    <input type="text" id="phone" placeholder="010-0000-0000">
+    <label>남기실 말씀 (선택)</label>
+    <textarea id="memo" rows="2" placeholder="예: 오전 7시 출발 희망, 짐이 많아요"></textarea>
+    <button class="btn" onclick="submitForm()">무료 견적 신청 완료</button>
+    <button class="btn ghost" onclick="go(3)">← 이전</button>
+  </div>
+
+  <!-- DONE -->
+  <div class="step hidden" id="s5">
+    <div class="done">
+      <div class="circle">✓</div>
+      <h3>견적 신청 완료!</h3>
+      <p><b id="doneName">고객</b>님, 신청이 접수되었어요.<br>버스회사들의 견적이 도착하면 <b>알림톡</b>으로 알려드릴게요.</p>
+      <div class="flow">
+        <div class="fstep on"><div class="dot">1</div><span>신청 완료</span></div>
+        <div class="fstep"><div class="dot">2</div><span>업체 입찰</span></div>
+        <div class="fstep"><div class="dot">3</div><span>견적 비교</span></div>
+        <div class="fstep"><div class="dot">4</div><span>예약 확정</span></div>
+      </div>
+      <button class="btn ghost" onclick="location.reload()">처음으로</button>
+    </div>
+  </div>
+
+</div>
+
+<section class="trust">
+  <h2>굿버스가 다른 이유</h2>
+  <div class="tgrid">
+    <div class="tcard"><div class="ico">🏷️</div><b>입찰식 최저가</b><p>업체들이 경쟁 입찰 →<br>가격이 내려가요</p></div>
+    <div class="tcard"><div class="ico">🛡️</div><b>검증된 업체만</b><p>등록증·보험 확인된<br>버스회사만 참여</p></div>
+    <div class="tcard"><div class="ico">💬</div><b>끝까지 책임 상담</b><p>매칭 후에도<br>고객센터가 함께해요</p></div>
+  </div>
+</section>
+</div>
+
+<footer><div class="wrap">
+  <div class="links"><a href="#">이용약관</a><a href="#">개인정보처리방침</a><a href="#">자주 묻는 질문</a></div>
+  (주)굿버스투어 | 대표 안용우 | 사업자등록번호 306-81-40383<br>
+  부산광역시 사상구 사상로 126, 3층 | bus@goodbus.kr | 051-311-5884<br><br>
+  (주)굿버스투어는 통신판매중개자로서 운행계약의 당사자가 아닙니다.
+</div></footer>
+
+<script>
+// ── 데모용 거리표 (km) ──
+const KM = {
+  "부산-서울":390,"부산-대구":95,"부산-울산":50,"부산-창원":45,"부산-광주":250,"부산-대전":250,"부산-경주":80,
+  "서울-대구":300,"서울-울산":360,"서울-창원":350,"서울-광주":290,"서울-대전":150,"서울-경주":330,
+  "대구-울산":90,"대구-창원":90,"대구-광주":180,"대구-대전":150,"대구-경주":70,
+  "울산-창원":80,"울산-광주":280,"울산-대전":280,"울산-경주":40,
+  "창원-광주":180,"창원-대전":230,"창원-경주":110,
+  "광주-대전":170,"광주-경주":250,"대전-경주":190
+};
+const BUS_RATE = {"대형 45인승":1.0,"대형우등 28인승":1.25,"중형 25인승":0.85,"소형밴 14인승":0.7,"기사님 추천":1.0};
+
+let state = {trip:"왕복", stay:"왕복 수송만"};
+
+// segment toggles
+document.querySelectorAll('#tripType button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#tripType button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); state.trip=b.dataset.v;
+  document.getElementById('dateBackWrap').style.visibility = state.trip==='왕복'?'visible':'hidden';
+});
+document.querySelectorAll('#stay button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#stay button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); state.stay=b.dataset.v;
+});
+// chips (multi for bus, single for purpose)
+document.querySelectorAll('#busType .chip').forEach(c=>c.onclick=()=>c.classList.toggle('on'));
+document.querySelectorAll('#purpose .chip').forEach(c=>c.onclick=()=>{
+  document.querySelectorAll('#purpose .chip').forEach(x=>x.classList.remove('on'));
+  c.classList.add('on');
+});
+
+function go(n){
+  document.querySelectorAll('.step').forEach(s=>s.classList.add('hidden'));
+  document.getElementById('s'+n).classList.remove('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function estimate(){
+  const from=document.getElementById('from').value, to=document.getElementById('to').value;
+  if(!from||!to){alert('출발지와 도착지를 선택해주세요.');go(1);return}
+  if(from===to){alert('출발지와 도착지가 같아요.');go(1);return}
+  let km = KM[from+"-"+to] || KM[to+"-"+from] || 150;
+  const rt = state.trip==='왕복';
+  const totalKm = rt? km*2 : km;
+  const buses=[...document.querySelectorAll('#busType .chip.on')].map(c=>c.textContent);
+  const rate = buses.length? Math.max(...buses.map(b=>BUS_RATE[b]||1)) : 1;
+  // 데모 공식: 기본 25만 + km당 1,300원, 상주 시 1.3배
+  let low = (250000 + totalKm*1300) * rate;
+  if(state.stay.includes('동행')) low*=1.3;
+  const high = low*1.35;
+  const fmt = n=>'₩'+Math.round(n/10000)+ '만';
+  document.getElementById('estPrice').textContent = fmt(low)+' ~ '+fmt(high);
+  document.getElementById('estRoute').textContent = from+' → '+to+(rt?' (왕복)':' (편도)');
+  document.getElementById('estKm').textContent = '약 '+totalKm+' km';
+  document.getElementById('estTime').textContent = '약 '+Math.floor(totalKm/80)+'시간 '+Math.round(totalKm/80%1*60)+'분 (편도 기준 '+Math.floor(km/80)+'시간대)';
+  document.getElementById('estBus').textContent = buses.length? buses.join(', ') : '기사님 추천';
+  go(3);
+}
+
+function submitForm(){
+  const name=document.getElementById('name').value.trim();
+  const phone=document.getElementById('phone').value.trim();
+  if(!name||!phone){alert('성함과 휴대폰 번호를 입력해주세요.');return}
+  document.getElementById('doneName').textContent=name;
+  go(5);
+}
+</script>
+</body>
+</html>
